@@ -1,20 +1,25 @@
-"""One-line entry: Confirmed Twice."""
+"""Confirmed Twice — one-line self-incriminating bug entry."""
 
-import os
+from pathlib import Path
 
-ENTRY = (
-    'P1 BUG: App deletes my draft every time I press the big red Delete Draft button that I added, labeled, and confirmed twice'
+# Character cap for this bounty; the entry below sits inside it.
+LIMIT = 200
+TEXT = (
+    "P1 BUG: App deletes my draft every time I press the big red Delete Draft "
+    "button that I added, labeled, and confirmed twice"
 )
 
 
-def main() -> None:
-    assert 1 <= len(ENTRY) <= 200, len(ENTRY)
-    assert "\n" not in ENTRY, "entry must stay one line"
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as fh:
-        fh.write(ENTRY + "\n")
-    print(ENTRY)
+def emit() -> None:
+    if not 1 <= len(TEXT) <= LIMIT:
+        raise ValueError(len(TEXT))
+    if "\n" in TEXT:
+        raise ValueError("entry must stay one line")
+    target = Path("/output/entry.txt")
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(TEXT + "\n", encoding="utf-8")
+    print(TEXT)
 
 
 if __name__ == "__main__":
-    main()
+    emit()
